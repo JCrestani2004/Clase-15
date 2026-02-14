@@ -2,7 +2,7 @@ const db = require("../config/db");
 
 const getAllFabricantes = async (req, res) => {
   try {
-    const [rows] = await db.query("SELECT * FROM fabricantes");
+    const [rows] = await db.query("SELECT *, fabricantes.nombre as nombre, estatus.nombre as estatus FROM `fabricantes` INNER JOIN estatus ON fabricantes.idestatus = estatus.idestatus;");
     res.json(rows);
   } catch (err) {
     res.status(500).json({ error: err.message });
